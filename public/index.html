@@ -13,7 +13,12 @@
 				<div class="logo">
 					<h1>AGENT</h1>
 				</div>
-				<ul class="nav-menu">
+				<div class="mobile-menu-toggle" id="mobile-menu-toggle">
+					<span></span>
+					<span></span>
+					<span></span>
+				</div>
+				<ul class="nav-menu" id="nav-menu">
 					<li><a href="#about">About</a></li>
 					<li><a href="#events">Events</a></li>
 					<li><a href="#programs">Programs</a></li>
@@ -255,5 +260,33 @@
 			</div>
 		</div>
 	</footer>
+
+	<script>
+		// Mobile menu functionality
+		const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+		const navMenu = document.getElementById('nav-menu');
+		
+		mobileMenuToggle.addEventListener('click', function() {
+			navMenu.classList.toggle('active');
+			mobileMenuToggle.classList.toggle('active');
+		});
+		
+		// Close mobile menu when clicking on a link
+		const navLinks = document.querySelectorAll('.nav-menu a');
+		navLinks.forEach(link => {
+			link.addEventListener('click', () => {
+				navMenu.classList.remove('active');
+				mobileMenuToggle.classList.remove('active');
+			});
+		});
+		
+		// Close mobile menu when clicking outside
+		document.addEventListener('click', function(event) {
+			if (!event.target.closest('nav')) {
+				navMenu.classList.remove('active');
+				mobileMenuToggle.classList.remove('active');
+			}
+		});
+	</script>
 </body>
 </html>
