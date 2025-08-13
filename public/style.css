@@ -1,0 +1,727 @@
+/* Code/Programming Style CSS for UW CSE Startup Club - Clean & Minimal */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+    line-height: 1.6;
+    color: #444;
+    background-color: #ffffff;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Typography - ONLY headings use Times New Roman */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 100;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: #000000;
+}
+
+h1 { font-size: 3.27rem; }
+h2 { font-size: 2.5rem; }
+h3 { font-size: 1.85rem; }
+h4 { font-size: 1.5rem; }
+
+p {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+    color: #444;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+/* Navigation */
+header {
+    background: #ffffff;
+    border-bottom: 2px solid #000000;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo h1 {
+    color: #000000;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #444;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+.nav-menu a:hover {
+    color: #000000;
+    text-decoration: underline;
+}
+
+/* Hero Section */
+.hero {
+    background: #ffffff;
+    color: #000000;
+    padding: 120px 0 80px;
+    text-align: center;
+    border-bottom: 2px solid #000000;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 0.5rem;
+    color: #000000;
+}
+
+.hero-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #000000;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    color: #444;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Code-style Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    border: 2px solid #000000;
+    background-color: transparent;
+    color: #000000;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: ">";
+    position: absolute;
+    left: 10px;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.btn:hover::before {
+    opacity: 1;
+    left: 15px;
+}
+
+.btn-primary {
+    background-color: transparent;
+    color: #000000;
+    border: 2px solid #000000;
+}
+
+.btn-primary:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #000000;
+    border: 2px solid #000000;
+}
+
+.btn-secondary:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Sections */
+section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #000000;
+}
+
+/* About Section */
+.about {
+    background: #ffffff;
+    border-bottom: 2px solid #000000;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.stat {
+    text-align: center;
+    padding: 2rem;
+    background: #ffffff;
+}
+
+.stat h3 {
+    font-size: 2.5rem;
+    color: #000000;
+    margin-bottom: 0.5rem;
+}
+
+.stat p {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+/* Events Section - KEEPING BOXES HERE */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.event-card {
+    background: #ffffff;
+    border: 2px solid #000000;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    position: relative;
+}
+
+.event-card::before {
+    content: "*";
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    background: #ffffff;
+    color: #000000;
+    font-size: 1.5rem;
+    padding: 0 8px;
+}
+
+.event-date {
+    text-align: center;
+    min-width: 80px;
+}
+
+.event-date .day {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #000000;
+}
+
+.event-date .month {
+    display: block;
+    font-size: 1rem;
+    color: #444;
+    text-transform: uppercase;
+}
+
+.event-content h3 {
+    margin-bottom: 0.5rem;
+    color: #000000;
+}
+
+.event-time {
+    color: #444;
+    font-size: 0.9rem;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+/* Programs Section */
+.program-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.program-card {
+    background: #ffffff;
+    padding: 2rem;
+}
+
+.program-card h3 {
+    color: #000000;
+    margin-bottom: 1rem;
+}
+
+.program-card p {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+.program-card ul {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.program-card li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+.program-card li:before {
+    content: ">";
+    color: #000000;
+    font-weight: bold;
+    margin-right: 0.5rem;
+}
+
+/* Success Stories */
+.success-stories {
+    background: #ffffff;
+    border-bottom: 2px solid #000000;
+}
+
+.stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.story-card {
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.story-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.story-content {
+    padding: 1.5rem;
+}
+
+.story-content h3 {
+    color: #000000;
+    margin-bottom: 1rem;
+}
+
+.story-content p {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+.founder {
+    color: #444;
+    font-style: italic;
+    font-size: 0.9rem;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+/* Join Section */
+.join {
+    background: #ffffff;
+    border-bottom: 2px solid #000000;
+}
+
+.join-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.membership-info p {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+.membership-info ul {
+    list-style: none;
+}
+
+.membership-info li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+.membership-info li:before {
+    content: ">";
+    color: #000000;
+    margin-right: 0.5rem;
+}
+
+.step {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #ffffff;
+}
+
+.step h4 {
+    color: #000000;
+    margin-bottom: 0.5rem;
+}
+
+.step p {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+.apply-section {
+    text-align: center;
+    background: #ffffff;
+    padding: 2rem;
+}
+
+.apply-section p {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+/* Contact Section */
+.contact-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 3rem;
+}
+
+.contact-item {
+    margin-bottom: 1.5rem;
+}
+
+.contact-item h4 {
+    color: #000000;
+    margin-bottom: 0.5rem;
+}
+
+.contact-item p {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+.contact-form {
+    background: #ffffff;
+    padding: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #000000;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #000000;
+    background: #ffffff;
+    color: #444;
+    border-radius: 0;
+    font-size: 1rem;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #000000;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Footer */
+footer {
+    background: #ffffff;
+    color: #444;
+    padding: 3rem 0 1rem;
+    border-top: 2px solid #000000;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+    color: #000000;
+    margin-bottom: 1rem;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section li {
+    margin-bottom: 0.5rem;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+.footer-section a {
+    color: #444;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+.footer-section a:hover {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid #e0e0e0;
+    color: #666;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+}
+
+/* WordPress-style Social Links */
+.wp-block-social-links {
+    background: none;
+    box-sizing: border-box;
+    margin-left: 0;
+    padding-left: 0;
+    padding-right: 0;
+    text-indent: 0;
+}
+
+.wp-block-social-links .wp-social-link a,
+.wp-block-social-links .wp-social-link a:hover {
+    border-bottom: 0;
+    box-shadow: none;
+    text-decoration: none;
+}
+
+.wp-block-social-links .wp-social-link svg {
+    height: 1em;
+    width: 1em;
+}
+
+.wp-block-social-links .wp-social-link span:not(.screen-reader-text) {
+    font-size: .65em;
+    margin-left: .5em;
+    margin-right: .5em;
+}
+
+.wp-block-social-links.has-small-icon-size {
+    font-size: 16px;
+}
+
+.wp-block-social-links,
+.wp-block-social-links.has-normal-icon-size {
+    font-size: 24px;
+}
+
+.wp-block-social-links.has-large-icon-size {
+    font-size: 36px;
+}
+
+.wp-block-social-links.has-huge-icon-size {
+    font-size: 48px;
+}
+
+.wp-block-social-links.aligncenter {
+    display: flex;
+    justify-content: center;
+}
+
+.wp-block-social-links.alignright {
+    justify-content: flex-end;
+}
+
+.wp-block-social-link {
+    border-radius: 9999px;
+    display: block;
+    height: auto;
+}
+
+.wp-block-social-link a {
+    align-items: center;
+    display: flex;
+    line-height: 0;
+}
+
+.wp-block-social-link:hover {
+    transform: scale(1.1);
+}
+
+.wp-block-social-links .wp-block-social-link.wp-social-link {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+}
+
+.wp-block-social-links .wp-block-social-link.wp-social-link .wp-block-social-link-anchor,
+.wp-block-social-links .wp-block-social-link.wp-social-link .wp-block-social-link-anchor svg,
+.wp-block-social-links .wp-block-social-link.wp-social-link .wp-block-social-link-anchor:active,
+.wp-block-social-links .wp-block-social-link.wp-social-link .wp-block-social-link-anchor:hover,
+.wp-block-social-links .wp-block-social-link.wp-social-link .wp-block-social-link-anchor:visited {
+    fill: currentColor;
+    color: currentColor;
+}
+
+/* WordPress-style Social Link Colors */
+.wp-block-social-links:not(.is-style-logos-only) .wp-social-link {
+    background-color: #f0f0f0;
+    color: #444;
+}
+
+.wp-block-social-links:not(.is-style-logos-only) .wp-social-link-linkedin {
+    background-color: #0d66c2;
+    color: #fff;
+}
+
+.wp-block-social-links:not(.is-style-logos-only) .wp-social-link-instagram {
+    background-color: #f00075;
+    color: #fff;
+}
+
+.wp-block-social-links:not(.is-style-logos-only) .wp-social-link-mail {
+    background-color: #ea4434;
+    color: #fff;
+}
+
+.wp-block-social-links:not(.is-style-logos-only) .wp-social-link-twitter {
+    background-color: #1da1f2;
+    color: #fff;
+}
+
+.wp-block-social-links:not(.is-style-logos-only) .wp-social-link-youtube {
+    background-color: red;
+    color: #fff;
+}
+
+.wp-block-social-links.is-style-logos-only .wp-social-link {
+    background: none;
+}
+
+.wp-block-social-links.is-style-logos-only .wp-social-link svg {
+    height: 1.25em;
+    width: 1.25em;
+}
+
+.wp-block-social-links.is-style-logos-only .wp-social-link-linkedin {
+    color: #0d66c2;
+}
+
+.wp-block-social-links.is-style-logos-only .wp-social-link-instagram {
+    color: #f00075;
+}
+
+.wp-block-social-links.is-style-logos-only .wp-social-link-mail {
+    color: #ea4434;
+}
+
+.wp-block-social-links.is-style-logos-only .wp-social-link-twitter {
+    color: #1da1f2;
+}
+
+.wp-block-social-links.is-style-logos-only .wp-social-link-youtube {
+    color: red;
+}
+
+.wp-block-social-links.is-style-pill-shape .wp-social-link {
+    width: auto;
+}
+
+:root :where(.wp-block-social-links .wp-social-link a) {
+    padding: .25em;
+}
+
+:root :where(.wp-block-social-links.is-style-logos-only .wp-social-link a) {
+    padding: 0;
+}
+
+:root :where(.wp-block-social-links.is-style-pill-shape .wp-social-link a) {
+    padding-left: .6666666667em;
+    padding-right: .6666666667em;
+}
+
+.wp-block-social-links:not(.has-icon-color):not(.has-icon-background-color) .wp-social-link-snapchat .wp-block-social-link-label {
+    color: #000;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: none;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .event-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .join-content,
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    section {
+        padding: 60px 0;
+    }
+    
+    .hero {
+        padding: 100px 0 60px;
+    }
+}
+
