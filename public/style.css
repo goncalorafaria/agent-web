@@ -313,6 +313,72 @@ section h2 {
     font-style: italic;
 }
 
+/* Team Section */
+.team {
+    background: #ffffff;
+    border-bottom: 2px solid #000000;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+}
+
+.team-member {
+    color: #000000;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.team-member img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 2px solid #000000;
+    background: #ffffff;
+    display: block;
+}
+
+.team-member span {
+    color: #000000;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.team-member:hover span {
+    text-decoration: underline;
+}
+
+/* Retreat Section */
+.retreat {
+    background: #ffffff;
+    border-bottom: 2px solid #000000;
+}
+
+.retreat-photo {
+    margin: 0;
+}
+
+.retreat-photo img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 2px solid #000000;
+    display: block;
+    background: #ffffff;
+}
+
+.retreat-photo figcaption {
+    margin-top: 0.75rem;
+    color: #444;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+    font-size: 0.9rem;
+}
+
 /* Programs Section */
 .program-grid {
     display: grid;
@@ -818,6 +884,10 @@ footer {
     .contact-content {
         grid-template-columns: 1fr;
     }
+
+    .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 480px) {
@@ -841,5 +911,12 @@ footer {
     .hero {
         padding: 100px 0 60px;
     }
-}
 
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .retreat-photo img {
+        aspect-ratio: 4 / 3;
+    }
+}
