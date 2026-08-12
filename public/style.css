@@ -67,6 +67,14 @@ header {
     margin: 0;
 }
 
+.logo p {
+    color: #444;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    margin: 0.15rem 0 0;
+    text-transform: uppercase;
+}
+
 .nav-menu {
     display: flex;
     list-style: none;
@@ -347,6 +355,12 @@ section h2 {
     font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
     font-size: 0.95rem;
     font-weight: 600;
+}
+
+.team-member small {
+    color: #666;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+    font-size: 0.8rem;
 }
 
 .team-member:hover span {
