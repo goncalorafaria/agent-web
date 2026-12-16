@@ -43,6 +43,10 @@ p {
 }
 
 /* Navigation */
+section[id] {
+    scroll-margin-top: 3rem;
+}
+
 header {
     background: #ffffff;
     border-bottom: 2px solid #000000;
@@ -56,29 +60,35 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 20px;
+    padding: 10px 20px;
     max-width: 1200px;
     margin: 0 auto;
 }
 
-.logo h1 {
-    color: #000000;
-    font-size: 1.8rem;
+.logo {
     margin: 0;
+    width: min(264px, 68vw);
 }
 
-.logo p {
-    color: #444;
-    font-size: 0.68rem;
-    line-height: 1.2;
-    margin: 0.15rem 0 0;
-    text-transform: uppercase;
+.logo a {
+    display: block;
+    aspect-ratio: 4 / 1;
+    overflow: hidden;
+}
+
+.logo img {
+    /* Frame the slightly off-center wordmark inside the PNG's white margins. */
+    display: block;
+    width: 142%;
+    height: 100%;
+    margin-left: -22.5%;
+    object-fit: cover;
 }
 
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 2rem;
+    gap: clamp(0.75rem, 10vw - 4.5rem, 2rem);
 }
 
 .nav-menu a {
@@ -379,8 +389,7 @@ section h2 {
 
 .retreat-photo img {
     width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+    height: auto;
     border: 2px solid #000000;
     display: block;
     background: #ffffff;
@@ -910,7 +919,7 @@ footer {
     }
     
     .nav-container {
-        padding: 1rem 15px;
+        padding: 8px 15px;
     }
     
     .nav-menu {
@@ -930,7 +939,4 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .retreat-photo img {
-        aspect-ratio: 4 / 3;
-    }
 }
