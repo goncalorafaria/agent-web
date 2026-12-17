@@ -367,12 +367,6 @@ section h2 {
     font-weight: 600;
 }
 
-.team-member small {
-    color: #666;
-    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
-    font-size: 0.8rem;
-}
-
 .team-member:hover span {
     text-decoration: underline;
 }
